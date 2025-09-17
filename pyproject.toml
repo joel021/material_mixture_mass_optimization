@@ -1,0 +1,11 @@
+[project]
+name = "material-mixture-mass-optimization"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "scipy>=1.16.2",
+    "pandas>=2.3.2",
+    "cvxpy>=1.7.2",
+]
