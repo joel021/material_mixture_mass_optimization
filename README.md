@@ -1,3 +1,11 @@
+# Introduction
+
+In materials engineering, the design of mixtures composed of multiple base materials requires precise control of their resulting chemical composition. Each material is characterized by a specific elemental distribution, and when combined, their relative proportions determine the overall mole balance of the mixture. Ensuring that the resulting composition satisfies prescribed stoichiometric relations is a critical step for achieving target structural and functional properties.
+
+The formulation of the mixture problem involves determining the masses of candidate materials such that the global mole ratios between selected chemical elements fall strictly within predefined bounds. The solution must exclude boundary configurations, guaranteeing that only strictly interior compositions are admissible. This leads to a constrained optimization problem where feasible solutions are nontrivial due to the simultaneous interaction of multiple materials, elements, and ratio constraints.
+
+The problem is expressed as a system of linear inequalities linking material masses to elemental mole counts, supplemented by a mass conservation constraint. Strict inequality requirements are enforced through the introduction of a tolerance margin, ensuring feasibility strictly within the admissible domain. A convex quadratic objective is then employed to favor solutions whose mole ratios lie close to the midpoints of their admissible intervals, thus yielding a unique and well-conditioned solution.
+
 # 1. Problem formulation with linear program solution
 
 # Notation
