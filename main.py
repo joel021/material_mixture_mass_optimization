@@ -2,7 +2,7 @@ import json
 import numpy as np
 
 from core.constrains_mapping import convert_constraints_to_indexed
-from core.convex_surrogate import solve_material_mix_convex_surrogate
+from core.convex_surrogate import solve_material_mix_convex_surrogate, find_feasible_solutions
 from core.mass_fraction import build_mass_fraction_matrix
 from core.molar_mass import get_molar_mass_vector
 
@@ -14,27 +14,10 @@ def get_ordered_values(idx_value: dict) -> list:
 
     return [value for key, value in sorted(idx_value.items())]
 
-
-if __name__ == '__main__':
-
-    input_data = json.loads(open("static/input.json", "r").read())
-
-    F, element_idx, material_idx = build_mass_fraction_matrix(input_data['materials'])
-    M_m = get_molar_mass_vector(element_idx, input_data['molarMasses'])
-    t_m = input_data['totalMass']
-
-    ratio_constraints = convert_constraints_to_indexed(input_data['constraints'], element_idx)
-
-    solution = solve_material_mix_convex_surrogate(F, M_m, t_m, ratio_constraints)
-
+def print_solution(solution):
+    print("\n\n----------------------------------------------------------------------------------")
     print(f"Solver status: {solution.message}")
     print(f"Feasible solution found: {solution.success}\n")
-
-    idx_elements = get_reverse_mapping(element_idx)
-    idx_materials = get_reverse_mapping(material_idx)
-
-    element_names = get_ordered_values(idx_elements)
-    material_names = get_ordered_values(idx_materials)
 
     if solution.success:
         M = solution.x
@@ -72,3 +55,32 @@ if __name__ == '__main__':
             max_bound = constr['max']
 
             print(f"  {num_name} / {den_name} = {ratio:.4f} (Bounds: [{min_bound:.2f}, {max_bound:.2f}])")
+
+
+if __name__ == '__main__':
+
+    input_data = json.loads(open("static/input.json", "r").read())
+
+    F, element_idx, material_idx = build_mass_fraction_matrix(input_data['materials'])
+    M_m = get_molar_mass_vector(element_idx, input_data['molarMasses'])
+    t_m = input_data['totalMass']
+
+    ratio_constraints = convert_constraints_to_indexed(input_data['constraints'], element_idx)
+
+    idx_elements = get_reverse_mapping(element_idx)
+    idx_materials = get_reverse_mapping(material_idx)
+
+    element_names = get_ordered_values(idx_elements)
+    material_names = get_ordered_values(idx_materials)
+
+    if input_data.get("n_solutions", 0) <= 0:
+        solutions = [solve_material_mix_convex_surrogate(F, M_m, t_m, ratio_constraints)]
+    else:
+        n_solutions = input_data["n_solutions"]
+        solutions = find_feasible_solutions(n_solutions, F, M_m, t_m, ratio_constraints)
+
+    if not solutions:
+        print("Not possible to obtain solutions.")
+
+    for i, solution in enumerate(solutions):
+        print_solution(solution)

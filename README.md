@@ -38,7 +38,7 @@ The problem is expressed as a system of linear inequalities linking material mas
   d_{q}^{\min} < \frac{n_{i(q)}}{n_{j(q)}} < d_{q}^{\max}.
   $$
 
-# Linear inequalities (no division)
+# Linear inequalities
 
 Assume $n_{j(q)}>0$ (if not, treat separately or impose a small lower bound). Multiply both sides by $n_{j(q)}$ to remove division and obtain two linear inequalities:
 
@@ -114,7 +114,7 @@ $$
 \;}
 $$
 
-#2. Convex surrogate solution
+# 2. Convex surrogate solution
 
 A simple convex surrogate that keeps everything quadratic/convex is to minimize the squared *absolute* deviation of numerator from midpoint times denominator:
 
@@ -160,12 +160,14 @@ $$
 
 # Python things:
 
+## First time (setup)
 Create env:
 
 ```
 uv venv
 ```
 
+## Whenever run
 Activate environment, linux:
 ```
 $ source .venv/bin/activate
@@ -173,11 +175,20 @@ $ source .venv/bin/activate
 
 Windows:
 ```
-$ .\venv\Scripts\activate
+$ .venv\Scripts\activate
 ```
 
 Install dependencies:
 
 ```
-uv sync
+$ uv sync
 ```
+
+Run the project:
+
+```
+$ python main.py 
+```
+
+It will look at **static/input.json** file for input information.
+
