@@ -178,7 +178,7 @@ Windows:
 $ .venv\Scripts\activate
 ```
 
-Install dependencies:
+Install dependencies (Just in case of adding new dependencies):
 
 ```
 $ uv sync
