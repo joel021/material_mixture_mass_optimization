@@ -1,5 +1,5 @@
 {
-  "n_solutions": 4,
+  "n_solutions": 2,
   "totalMass": 100,
   "materials": [
     {
@@ -22,10 +22,21 @@
       ]
     },
     {
-      "name": "SSA",
+      "name": "SA",
+      "LOI": 0.05,
+      "composition": [
+        {"SiO2": 0.8989},
+        {"Na2O": 0.0064},
+        {"K2O": 0.0278},
+         {"Al2O3": 0.0014}
+      ]
+    },
+    {
+      "name": "NaOH",
       "LOI": 0,
       "composition": [
-        {"SiO2": 0.98}
+        {"Na2O": 0.7750},
+        {"H2O": 0.2250}
       ]
     },
     {
@@ -45,39 +56,32 @@
         {"Cl": 0.00},
         {"CuO": 0.00}
       ]
-    },
-    {
-      "name": "H2O",
-      "LOI": 0,
-      "composition": [
-        {"H2O": 1}
-      ]
     }
   ],
   "constraints": [
     {
-      "a": "CaO",
-      "b": "SiO2",
-      "min_ratio": 0,
-      "max_ratio": 1
-    },
-    {
       "a": "SiO2",
       "b": "Al2O3",
-      "min_ratio": 3.3,
-      "max_ratio": 4.5
+      "min_ratio": 2,
+      "max_ratio": 4.7
+    },
+    {
+      "a": "Na2O",
+      "b": "Al2O3",
+      "min_ratio": 0.61,
+      "max_ratio": 1
     },
     {
       "a": "Na2O",
       "b": "SiO2",
-      "min_ratio": 0.2,
+      "min_ratio": 0.15,
       "max_ratio": 0.48
     },
     {
-      "a": "H2O",
-      "b": "Na2O",
-      "min_ratio": 0.2,
-      "max_ratio": 25
+      "a": "SiO2",
+      "b": "CaO",
+      "min_ratio": 2.5,
+      "max_ratio": 5.5
     }
   ],
   "molarMasses": {

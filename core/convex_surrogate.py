@@ -11,7 +11,7 @@ class Result:
         self.objective = objective
 
 
-def find_feasible_solutions(num_solutions: int, F, MM, T_M, ratio_constraints, rel_epsilon: float = 0.01):
+def find_feasible_solutions(num_solutions: int, F, MM, T_M, ratio_constraints):
     """
     Finds multiple, different solutions that satisfy the given constraints
     by solving the feasibility problem with random objective functions.
@@ -31,10 +31,8 @@ def find_feasible_solutions(num_solutions: int, F, MM, T_M, ratio_constraints, r
         d_min = constr['min']
         d_max = constr['max']
 
-        epsilon_i = rel_epsilon * max(abs(B[i, :] @ np.ones(m)), 1.0)
-        epsilon_j = rel_epsilon * max(abs(B[j, :] @ np.ones(m)), 1.0)
-        constraints.append((d_min * B[j, :] - B[i, :]) @ M <= -epsilon_i)
-        constraints.append((B[i, :] - d_max * B[j, :]) @ M <= -epsilon_j)
+        constraints.append((d_min * B[j, :] - B[i, :]) @ M <= 0)
+        constraints.append((B[i, :] - d_max * B[j, :]) @ M <= 0)
 
     # --- Loop to find multiple solutions ---
     for k in range(num_solutions):
@@ -67,7 +65,7 @@ def find_feasible_solutions(num_solutions: int, F, MM, T_M, ratio_constraints, r
     return solutions
 
 
-def solve_material_mix_convex_surrogate(F, MM, T_M, ratio_constraints, weights=None, rel_epsilon: float = 0.01):
+def solve_material_mix_convex_surrogate(F, MM, T_M, ratio_constraints, weights=None):
     """
     Solve material mix problem with objective:
     keep mole ratios as close as possible to the midpoints of their ranges.
@@ -93,15 +91,11 @@ def solve_material_mix_convex_surrogate(F, MM, T_M, ratio_constraints, weights=N
         d_min = constr['min']
         d_max = constr['max']
 
-        #tolerance to exclude border solutions
-        epsilon_i = rel_epsilon * max(abs(B[i, :] @ np.ones(m)), 1.0)
-        epsilon_j = rel_epsilon * max(abs(B[i, :] @ np.ones(m)), 1.0)
-
         # d_min * n_j <= n_i + tolerance
-        constraints.append((d_min * B[j, :] - B[i, :]) @ M <= -epsilon_i)
+        constraints.append((d_min * B[j, :] - B[i, :]) @ M <= 0)
 
         # n_i <= d_max * n_j + tolerance
-        constraints.append((B[i, :] - d_max * B[j, :]) @ M <= -epsilon_j)
+        constraints.append((B[i, :] - d_max * B[j, :]) @ M <= 0)
 
     # Objective: keep n_i close to d_mid * n_j
     obj_terms = []
