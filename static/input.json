@@ -1,5 +1,5 @@
 {
-  "n_solutions": 2,
+  "n_solutions": 0,
   "totalMass": 100,
   "materials": [
     {
@@ -68,8 +68,8 @@
     {
       "a": "Na2O",
       "b": "Al2O3",
-      "min_ratio": 0.61,
-      "max_ratio": 1
+      "min_ratio": 0.7001,
+      "max_ratio": 0.7002
     },
     {
       "a": "Na2O",

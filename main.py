@@ -3,6 +3,7 @@ import numpy as np
 
 from core.constrains_mapping import convert_constraints_to_indexed
 from core.convex_surrogate import solve_material_mix_convex_surrogate, find_feasible_solutions
+from core.linear_program_solver import solve_material_mix_linear_program
 from core.mass_fraction import build_mass_fraction_matrix
 from core.molar_mass import get_molar_mass_vector
 
@@ -73,8 +74,9 @@ if __name__ == '__main__':
     element_names = get_ordered_values(idx_elements)
     material_names = get_ordered_values(idx_materials)
 
-    if input_data.get("n_solutions", 0) <= 0:
-        solutions = [solve_material_mix_convex_surrogate(F, M_m, t_m, ratio_constraints)]
+    if input_data.get("n_solutions", 0) <= 1:
+        #solutions = [solve_material_mix_convex_surrogate(F, M_m, t_m, ratio_constraints)]
+        solutions = [solve_material_mix_linear_program(F, M_m, t_m, ratio_constraints)]
     else:
         n_solutions = input_data["n_solutions"]
         solutions = find_feasible_solutions(n_solutions, F, M_m, t_m, ratio_constraints)
