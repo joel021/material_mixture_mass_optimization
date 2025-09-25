@@ -2,3 +2,4 @@
 poetry.lock
 .python-version
 uv.lock
+**/__pycache__/**
